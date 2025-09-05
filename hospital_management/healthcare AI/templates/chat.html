@@ -1,0 +1,208 @@
+{% extends "base.html" %} {% block title %}Hỏi AI{% endblock %} {% block content
+%}
+<div class="row">
+  <div class="col-12">
+    <h2 class="text-center mb-4">
+      <i class="fas fa-robot text-primary"></i> Tư vấn Y tế AI
+    </h2>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-8 mx-auto">
+    <div class="card">
+      <div
+        class="card-header d-flex justify-content-between align-items-center"
+      >
+        <h5><i class="fas fa-comments"></i> Trò chuyện với AI</h5>
+        <div>
+          <select class="form-select form-select-sm" id="aiProvider">
+            <option value="gemini">Gemini AI</option>
+            <option value="openai">ChatGPT</option>
+          </select>
+        </div>
+      </div>
+      <div class="card-body">
+        <div
+          id="chatMessages"
+          style="
+            height: 400px;
+            overflow-y: auto;
+            border: 1px solid #e0e0e0;
+            padding: 15px;
+            border-radius: 10px;
+            background-color: #f8f9fa;
+          "
+        >
+          <div class="text-center text-muted">
+            <i class="fas fa-robot fa-2x mb-2"></i>
+            <p>
+              Xin chào! Tôi là trợ lý AI y tế. Bạn có thể hỏi tôi về các vấn đề
+              sức khỏe.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-3">
+          <div class="input-group">
+            <input
+              type="text"
+              class="form-control"
+              id="messageInput"
+              placeholder="Nhập câu hỏi của bạn..."
+              onkeypress="handleKeyPress(event)"
+            />
+            <button
+              class="btn btn-primary"
+              type="button"
+              onclick="sendMessage()"
+            >
+              <i class="fas fa-paper-plane"></i> Gửi
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-3">
+      <div class="card">
+        <div class="card-body">
+          <h6><i class="fas fa-lightbulb"></i> Gợi ý câu hỏi:</h6>
+          <div class="d-flex flex-wrap gap-2">
+            <button
+              class="btn btn-outline-primary btn-sm"
+              onclick="askSuggestion('Tôi bị đau đầu thường xuyên, nguyên nhân có thể là gì?')"
+            >
+              Đau đầu thường xuyên
+            </button>
+            <button
+              class="btn btn-outline-primary btn-sm"
+              onclick="askSuggestion('Làm thế nào để tăng cường hệ miễn dịch?')"
+            >
+              Tăng cường miễn dịch
+            </button>
+            <button
+              class="btn btn-outline-primary btn-sm"
+              onclick="askSuggestion('Triệu chứng thiếu vitamin D là gì?')"
+            >
+              Thiếu vitamin D
+            </button>
+            <button
+              class="btn btn-outline-primary btn-sm"
+              onclick="askSuggestion('Cách phòng ngừa cảm cúm hiệu quả?')"
+            >
+              Phòng ngừa cảm cúm
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row mt-4">
+  <div class="col-md-8 mx-auto">
+    <div class="alert alert-info">
+      <h6><i class="fas fa-info-circle"></i> Lưu ý:</h6>
+      <p class="mb-0">
+        AI chỉ cung cấp thông tin tham khảo về sức khỏe. Đối với các vấn đề
+        nghiêm trọng, hãy tham khảo ý kiến bác sĩ chuyên khoa.
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %} {% block scripts %}
+<script>
+  let chatHistory = [];
+
+  function sendMessage() {
+    const messageInput = document.getElementById("messageInput");
+    const message = messageInput.value.trim();
+
+    if (message === "") return;
+
+    // Hiển thị tin nhắn của user
+    addMessage("user", message);
+    messageInput.value = "";
+
+    // Hiển thị typing indicator
+    addMessage(
+      "ai",
+      '<i class="fas fa-spinner fa-spin"></i> AI đang trả lời...'
+    );
+
+    const provider = document.getElementById("aiProvider").value;
+
+    fetch("/chat_ai", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        message: message,
+        provider: provider,
+      }),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        // Xóa typing indicator
+        removeLastMessage();
+
+        if (data.error) {
+          addMessage("ai", `Lỗi: ${data.error}`);
+        } else {
+          addMessage("ai", data.response);
+        }
+      })
+      .catch((error) => {
+        removeLastMessage();
+        addMessage("ai", `Lỗi kết nối: ${error}`);
+      });
+  }
+
+  function addMessage(sender, message) {
+    const chatMessages = document.getElementById("chatMessages");
+    const messageDiv = document.createElement("div");
+    messageDiv.className = `mb-3 ${
+      sender === "user" ? "text-end" : "text-start"
+    }`;
+
+    const bubbleClass =
+      sender === "user" ? "bg-primary text-white" : "bg-light";
+    const icon = sender === "user" ? "fas fa-user" : "fas fa-robot";
+
+    messageDiv.innerHTML = `
+        <div class="d-inline-block p-3 rounded ${bubbleClass}" style="max-width: 80%;">
+            <div class="mb-1">
+                <small><i class="${icon}"></i> ${
+      sender === "user" ? "Bạn" : "AI"
+    }</small>
+            </div>
+            <div>${message}</div>
+        </div>
+    `;
+
+    chatMessages.appendChild(messageDiv);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  function removeLastMessage() {
+    const chatMessages = document.getElementById("chatMessages");
+    const lastMessage = chatMessages.lastElementChild;
+    if (lastMessage) {
+      chatMessages.removeChild(lastMessage);
+    }
+  }
+
+  function handleKeyPress(event) {
+    if (event.key === "Enter") {
+      sendMessage();
+    }
+  }
+
+  function askSuggestion(suggestion) {
+    document.getElementById("messageInput").value = suggestion;
+    sendMessage();
+  }
+</script>
+{% endblock %}

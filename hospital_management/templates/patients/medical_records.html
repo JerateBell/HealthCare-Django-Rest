@@ -1,0 +1,27 @@
+{% extends 'base.html' %} {% block title %}Hồ sơ bệnh án{% endblock %} 
+{% block content %}
+<h2>Hồ sơ bệnh án</h2>
+
+<div class="card">
+  <div class="card-body">
+    {% if records %} {% for record in records %}
+    <div class="card mb-3">
+      <div class="card-header">
+        <strong>Ngày khám: {{ record.visit_date }}</strong> - Bác sĩ: {{
+        record.doctor }}
+      </div>
+      <div class="card-body">
+        <p><strong>Triệu chứng:</strong> {{ record.symptoms }}</p>
+        <p><strong>Chẩn đoán:</strong> {{ record.diagnosis }}</p>
+        <p><strong>Điều trị:</strong> {{ record.treatment }}</p>
+        {% if record.notes %}
+        <p><strong>Ghi chú:</strong> {{ record.notes }}</p>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %} {% else %}
+    <p>Bạn chưa có hồ sơ bệnh án nào.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

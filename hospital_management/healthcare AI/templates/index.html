@@ -1,0 +1,74 @@
+{% extends "base.html" %} {% block content %}
+<div class="row">
+  <div class="col-12 text-center mb-5">
+    <h1 class="display-4 text-primary">
+      <i class="fas fa-heartbeat"></i> Hệ thống Chuẩn đoán Y tế AI
+    </h1>
+    <p class="lead text-muted">
+      Ứng dụng hỗ trợ chuẩn đoán bệnh bằng AI và tư vấn y tế thông minh
+    </p>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-6 mb-4">
+    <div class="card h-100">
+      <div class="card-header text-center">
+        <h4><i class="fas fa-stethoscope"></i> Chuẩn đoán Bệnh</h4>
+      </div>
+      <div class="card-body d-flex flex-column">
+        <p class="card-text flex-grow-1">
+          Nhập các triệu chứng và sử dụng các mô hình AI (Neural Network, Random
+          Forest, XGBoost) để chuẩn đoán bệnh một cách chính xác.
+        </p>
+        <div class="mb-3">
+          <small class="text-muted">
+            <i class="fas fa-check text-success"></i> Neural Network<br />
+            <i class="fas fa-check text-success"></i> Random Forest<br />
+            <i class="fas fa-check text-success"></i> XGBoost
+          </small>
+        </div>
+        <a href="{{ url_for('diagnosis') }}" class="btn btn-primary btn-lg">
+          <i class="fas fa-diagnoses"></i> Bắt đầu Chuẩn đoán
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6 mb-4">
+    <div class="card h-100">
+      <div class="card-header text-center">
+        <h4><i class="fas fa-robot"></i> Tư vấn AI</h4>
+      </div>
+      <div class="card-body d-flex flex-column">
+        <p class="card-text flex-grow-1">
+          Hỏi đáp với AI về các vấn đề y tế, sức khỏe. Được hỗ trợ bởi Gemini AI
+          và ChatGPT để có câu trả lời chính xác nhất.
+        </p>
+        <div class="mb-3">
+          <small class="text-muted">
+            <i class="fas fa-check text-success"></i> Gemini AI<br />
+            <i class="fas fa-check text-success"></i> OpenAI GPT<br />
+            <i class="fas fa-check text-success"></i> Tư vấn 24/7
+          </small>
+        </div>
+        <a href="{{ url_for('chat') }}" class="btn btn-primary btn-lg">
+          <i class="fas fa-comments"></i> Hỏi AI Ngay
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row mt-5">
+  <div class="col-12">
+    <div class="alert alert-info">
+      <h5><i class="fas fa-info-circle"></i> Lưu ý quan trọng</h5>
+      <p class="mb-0">
+        Ứng dụng này chỉ mang tính chất tham khảo và hỗ trợ. Vui lòng tham khảo
+        ý kiến bác sĩ chuyên khoa để có chẩn đoán và điều trị chính xác.
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

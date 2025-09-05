@@ -1,0 +1,56 @@
+{% extends 'base.html' %} {% block title %}Dashboard Bệnh nhân{% endblock %}
+{%block content %}
+<div class="row">
+  <div class="col-12">
+    <h2>Dashboard Bệnh nhân</h2>
+    <div class="row">
+      <div class="col-md-4">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">Thông tin cá nhân</h5>
+            <p>{{ patient.user.first_name }} {{ patient.user.last_name }}</p>
+            <a href="{% url 'patients:profile' %}" class="btn btn-primary"
+              >Cập nhật</a
+            >
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">Lịch hẹn</h5>
+            <p>{{ recent_appointments|length }} lịch hẹn gần đây</p>
+            <a href="{% url 'patients:appointments' %}" class="btn btn-primary"
+              >Xem tất cả</a
+            >
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">Hồ sơ bệnh án</h5>
+            <p>{{ recent_records|length }} hồ sơ gần đây</p>
+            <a
+              href="{% url 'patients:medical_records' %}"
+              class="btn btn-primary"
+              >Xem tất cả</a
+            >
+          </div>
+        </div>
+     
+      </div>
+       <div class="col-md-4">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">Hỏi AI</h5>
+            <p>{{ patient.user.first_name }} {{ patient.user.last_name }}</p>
+              <a href="http://127.0.0.1:5000" target="_blank" class="btn btn-primary">Hỏi</a>
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

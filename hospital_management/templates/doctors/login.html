@@ -1,0 +1,50 @@
+{% extends 'base.html' %} {% block title %}Đăng nhập Bác sĩ{% endblock %}
+
+{%block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header">
+        <h3>Đăng nhập Bác sĩ</h3>
+      </div>
+      <div class="card-body">
+        <form method="post">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label">Tên đăng nhập</label>
+            <input type="text" name="username" class="form-control" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Mật khẩu</label>
+            <input
+              type="password"
+              name="password"
+              class="form-control"
+              required
+            />
+          </div>
+          <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-primary">Đăng nhập</button>
+          </div>
+        </form>
+        
+        <div class="text-center mt-3">
+          <p class="mb-2">Chưa có tài khoản?</p>
+          <a href="{% url 'doctors:register' %}" class="btn btn-success">
+            <i class="fas fa-user-plus"></i> Đăng ký Bác sĩ
+          </a>
+        </div>
+        
+        <hr class="my-4">
+        
+        <div class="text-center">
+          <p class="mb-2">Hoặc</p>
+          <a href="{% url 'patients:login' %}" class="btn btn-outline-secondary">
+            <i class="fas fa-user"></i> Đăng nhập Bệnh nhân
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
